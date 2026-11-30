@@ -54,6 +54,7 @@ class GenerationTests(SimpleTestCase):
             body = json.loads(request.content)
             self.assertEqual(body["model"], "test")
             self.assertFalse(body["stream"])
+            self.assertIs(body["think"], False)
             self.assertIn("word", body["format"]["properties"])
             return httpx.Response(200, json={"message": {"content": '{"word":"House"}'}})
 

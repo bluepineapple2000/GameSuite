@@ -7,7 +7,7 @@ Two Django games share a server-only AI adapter:
 
 ## AI and history
 
-The browser talks only to Django. Django calls `AI_BASE_URL` using the configured model. The default is Ollama at `http://ai.np.fruck.name:11434`, model `gemma3:1b`; ensure that model is installed. There is no public proxy endpoint to Ollama. Categories cannot change the endpoint, model, headers or request options. Redirects and environment-based HTTP proxies are disabled. Responses have time, size, type and length limits and are always escaped when displayed.
+The browser talks only to Django. Set `AI_BASE_URL` and `AI_MODEL` to enable generation. `AI_PROVIDER` defaults to Ollama. There is no public proxy endpoint to Ollama. Categories cannot change the endpoint, model, headers or request options. Redirects and environment-based HTTP proxies are disabled. Responses have time, size, type and length limits and are always escaped when displayed.
 
 The SQLite database **is the persistent history file**. Each room has its own `UsedWord` rows and a normalized uniqueness constraint. All prior words are included in every prompt, across category changes and container restarts. The application rejects exact normalized repeats and retries up to three times. Semantic synonyms are not guaranteed unique. An existing room's current word is preserved by the migration; older rounds played before this change cannot be reconstructed.
 
@@ -60,6 +60,14 @@ No implementation can promise “no leaks” or a universal highest security sta
 Run `python manage.py clearsessions` daily to purge expired couples sessions. Abandoned imposter rooms and their player names, categories and history remain in SQLite if players never leave; set an operational retention policy and delete abandoned rooms/players through Django administration tooling or a scheduled management command before a public deployment. Database files and backups must never be web-served and should be encrypted at rest where appropriate. No answers from couples conversations are stored.
 
 ## Development and verification
+
+To test local Ollama from WSL, run this from the repository root in your active Python environment. Replace the model tag with the one shown by `ollama list`. The script uses the same generation service as the games.
+
+```sh
+env DJANGO_DEBUG=true AI_PROVIDER=ollama AI_BASE_URL=http://127.0.0.1:11434 AI_MODEL=qwen3:4b python testollama.py
+```
+
+For a browser test, apply migrations with `env DJANGO_DEBUG=true python mySite/manage.py migrate`, then use the same environment variables as above with `python mySite/manage.py runserver` in place of `python testollama.py`. Open `http://localhost:8000/couplesQuestions/` and request a question.
 
 ```sh
 python -m venv .venv

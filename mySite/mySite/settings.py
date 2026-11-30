@@ -78,8 +78,8 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 8192
 DATA_UPLOAD_MAX_NUMBER_FIELDS = 20
 
 AI_PROVIDER = os.environ.get("AI_PROVIDER", "ollama")
-AI_BASE_URL = os.environ.get("AI_BASE_URL", "http://ai.np.fruck.name:11434")
-AI_MODEL = os.environ.get("AI_MODEL", "gemma3:1b")
+AI_BASE_URL = os.environ.get("AI_BASE_URL", "")
+AI_MODEL = os.environ.get("AI_MODEL", "")
 AI_API_KEY = os.environ.get("AI_API_KEY", "")
 AI_TIMEOUT_SECONDS = 45
 AI_LANGUAGE = os.environ.get("AI_LANGUAGE", "German")

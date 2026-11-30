@@ -47,7 +47,8 @@ def _request(messages, field, deadline):
     base = settings.AI_BASE_URL.rstrip("/")
     parsed = urlsplit(base)
     if (
-        parsed.scheme not in {"http", "https"}
+        not settings.AI_MODEL.strip()
+        or parsed.scheme not in {"http", "https"}
         or not parsed.hostname
         or parsed.username
         or parsed.password
@@ -64,7 +65,7 @@ def _request(messages, field, deadline):
     payload = {"model": settings.AI_MODEL, "messages": messages, "stream": False}
     if settings.AI_PROVIDER == "ollama":
         url = base + "/api/chat"
-        payload.update(format=schema, options={"num_predict": 256, "num_ctx": 16384})
+        payload.update(think=False, format=schema, options={"num_predict": 256, "num_ctx": 16384})
     elif settings.AI_PROVIDER == "openai":
         url = base + "/chat/completions"
         payload.update(response_format={"type": "json_object"}, max_tokens=256)
