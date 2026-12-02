@@ -6,9 +6,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 COPY requirements.txt /app/
 RUN pip install --no-cache-dir -r requirements.txt && \
-    groupadd --gid 10001 games && \
-    useradd --uid 10001 --gid games --no-create-home games && \
-    mkdir /data && chown games:games /data
+    groupadd --gid 10001 gamesuite && \
+    useradd --uid 10001 --gid gamesuite --no-create-home gamesuite && \
+    mkdir /data && chown gamesuite:gamesuite /data
 COPY mySite /app/mySite
 COPY couplesQuestions /app/couplesQuestions
 WORKDIR /app/mySite
